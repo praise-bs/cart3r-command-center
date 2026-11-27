@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>CART3R.JAILBREAK | Command Center</title>
+<style>
+:root{--bg:#080808;--panel:#111;--panel2:#171313;--red:#ef233c;--red2:#8f1022;--text:#f4eeee;--muted:#a99b9d;--line:#382027;--green:#66e3a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#301018 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.sidebar{background:#0c0b0c;border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh}
+.brand{font-weight:900;letter-spacing:1.5px;font-size:18px}.brand span{color:var(--red)}.tag{color:var(--muted);font-size:11px;letter-spacing:2px;margin:4px 0 28px}
+.nav-label{font-size:10px;color:#806e72;letter-spacing:2px;margin:22px 10px 8px}.nav{display:flex;flex-direction:column;gap:5px}.nav button{background:transparent;color:#c6babc;border:1px solid transparent;text-align:left;padding:10px 12px;border-radius:9px}.nav button:hover,.nav button.active{background:#251116;border-color:#63202e;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--red),0 0 18px #a20f281c}
+.side-foot{position:absolute;bottom:20px;color:#76696c;font-size:11px}
+main{padding:28px clamp(18px,4vw,52px);max-width:1500px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:30px}.eyebrow{color:var(--red);font-size:11px;letter-spacing:2px;font-weight:800}.topbar h1{font-size:clamp(25px,4vw,36px);margin:4px 0}.status{border:1px solid #24513b;color:var(--green);padding:7px 11px;border-radius:99px;font-size:11px;white-space:nowrap}.status:before{content:"";display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:8px;box-shadow:0 0 9px var(--green)}
+.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(145deg,#151213,#0f0e0f);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 10px 30px #0005}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}.card h2,.card h3{margin:0 0 8px}.muted{color:var(--muted)}.metric{font-size:30px;font-weight:850;margin:8px 0 0}.metric small{font-size:12px;color:var(--muted);font-weight:500}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:0 0 18px}.section-head h2{margin:0;font-size:23px}.search{width:min(100%,360px);background:#0a090a;border:1px solid #493039;color:white;padding:11px 13px;border-radius:9px;outline:none}.search:focus,textarea:focus,input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ef233c1c}
+.command-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.command{background:#100e0f;border:1px solid #332027;border-radius:10px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:12px}.command:hover{border-color:#a41b32}.command code{color:#ff687b;font-weight:800}.command p{margin:3px 0 0;color:var(--muted);font-size:12px}.small-btn,.primary,.ghost{border-radius:8px;padding:8px 12px;border:1px solid #6e1a2a;background:#281017;color:#ff9aa7}.small-btn:hover,.primary:hover{background:#4a1421}.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:800;padding:10px 16px}.ghost{background:transparent;border-color:#4a343a;color:#d5c6c9}
+textarea{width:100%;min-height:170px;resize:vertical;background:#090809;color:#f8eeee;border:1px solid #443038;border-radius:10px;padding:14px;outline:none}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tool{padding:17px;border:1px solid var(--line);border-radius:12px;background:#100e0f}.tool h3{font-size:15px}.tool p{font-size:12px;color:var(--muted);min-height:38px}.pill{display:inline-block;border:1px solid #5b2934;color:#ff9aa7;border-radius:99px;padding:3px 8px;font-size:10px}
+pre{white-space:pre-wrap;word-break:break-word;background:#080708;border:1px solid #39252c;padding:14px;border-radius:10px;color:#d8cdd0;min-height:70px}
+label{display:block;color:#c7b9bc;font-size:12px;margin:12px 0 6px}input[type=text],select{width:100%;background:#090809;color:#fff;border:1px solid #443038;border-radius:8px;padding:10px}
+.notice{border-left:3px solid var(--red);padding:10px 13px;background:#1b1013;color:#cdbfc2;border-radius:0 8px 8px 0;font-size:13px}
+footer{margin-top:35px;color:#75696c;font-size:11px;border-top:1px solid #281a1f;padding-top:16px}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.sidebar{height:auto;position:relative;padding:14px}.side-foot{display:none}.nav{display:grid;grid-template-columns:repeat(3,1fr)}.nav-label{margin-top:12px}.sidebar .tag{margin-bottom:10px}.span-8,.span-6,.span-4{grid-column:span 12}.tool-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){main{padding:20px 14px}.topbar{align-items:flex-start}.status{font-size:0}.status:before{margin:0}.command-list,.tool-grid{grid-template-columns:1fr}.nav{grid-template-columns:repeat(2,1fr)}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand">CART3R<span>.</span>JAILBREAK</div><div class="tag">DEVELOPER COMMAND CENTER</div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav" aria-label="Main navigation">
+    <button class="active" data-view="dashboard">◈ Dashboard</button>
+    <button data-view="commands">⌘ Command Directory</button>
+    <button data-view="codelab">⌁ Code Lab</button>
+    <button data-view="tools">⚙ Developer Tools</button>
+    <button data-view="security">⬡ Security Center</button>
+    <button data-view="terms">▤ Terms</button>
+    <button data-view="settings">☷ Settings</button>
+    <button data-view="about">ⓘ About</button>
+  </nav>
+  <div class="side-foot">LOCAL INTERFACE · v1.0.0</div>
+</aside>
+<main>
+<header class="topbar"><div><div class="eyebrow">SYSTEM / CONTROL PANEL</div><h1 id="pageTitle">Dashboard</h1><div class="muted">A compact workspace for developer workflows.</div></div><div class="status">SYSTEM ONLINE</div></header>
+
+<section id="dashboard" class="view active">
+ <div class="grid">
+  <div class="card span-4"><div class="eyebrow">COMMANDS</div><div class="metric">10 <small>available</small></div><p class="muted">Quick actions in the command directory.</p></div>
+  <div class="card span-4"><div class="eyebrow">WORKSPACE</div><div class="metric">08 <small>sections</small></div><p class="muted">Navigation across your developer tools.</p></div>
+  <div class="card span-4"><div class="eyebrow">STATUS</div><div class="metric" style="color:var(--green)">READY</div><p class="muted">Interface running in your browser.</p></div>
+  <div class="card span-8"><h2>Quick launch</h2><p class="muted">Select a command to copy it, or open the full directory.</p><div class="command-list" id="quickCommands"></div></div>
+  <div class="card span-4"><h2>System notes</h2><p class="notice">This is a front-end command dashboard. It does not execute shell commands, scan devices, or bypass security controls.</p><p class="muted">Use the Code Lab to draft and organize snippets. Copy actions use your browser clipboard when permission is available.</p><button class="primary" data-go="commands">Browse commands →</button></div>
+ </div>
+</section>
+
+<section id="commands" class="view">
+ <div class="section-head"><div><div class="eyebrow">REFERENCE</div><h2>Command Directory</h2></div><input class="search" id="commandSearch" placeholder="Search commands..." aria-label="Search commands"></div>
+ <div class="card"><div class="command-list" id="allCommands"></div></div>
+</section>
+
+<section id="codelab" class="view">
+ <div class="eyebrow">BUILD / EXPERIMENT</div><h2>Code Lab</h2><p class="muted">Choose a language template, then edit your working notes or snippet.</p>
+ <div class="grid"><div class="card span-4"><label for="language">Template</label><select id="language"><option value="python">Python</option><option value="javascript">JavaScript</option><option value="html">HTML / CSS</option><option value="csharp">C#</option><option value="unity">Unity C#</option><option value="android">Android</option><option value="api">API request</option><option value="architecture">Architecture notes</option></select><p class="muted">Templates are starter examples; adapt them to your project.</p><button class="primary" id="loadTemplate">Load template</button></div>
+ <div class="card span-8"><label for="codeEditor">Editor</label><textarea id="codeEditor" spellcheck="false" placeholder="Your code or notes appear here..."></textarea><div class="row"><button class="primary" id="copyCode">Copy content</button><button class="ghost" id="clearCode">Clear</button></div><div id="codeMessage" class="muted" aria-live="polite"></div></div></div>
+</section>
+
+<section id="tools" class="view">
+ <div class="eyebrow">WORKFLOW UTILITIES</div><h2>Developer Tools</h2><p class="muted">Structured prompts and checklists for common development tasks.</p>
+ <div class="tool-grid">
+  <article class="tool"><span class="pill">GENERATE</span><h3>Code Generator</h3><p>Turn a clear feature brief into an implementation plan.</p><button class="small-btn" data-prompt="Generate a clean, maintainable implementation for this feature. Include assumptions, files, code, and tests:">Use prompt</button></article>
+  <article class="tool"><span class="pill">ANALYZE</span><h3>Bug Analyzer</h3><p>Record symptoms, expected behavior, and reproduction steps.</p><button class="small-btn" data-prompt="Analyze this bug. Identify likely causes, reproduction steps, diagnostic checks, and a minimal fix:">Use prompt</button></article>
+  <article class="tool"><span class="pill">DESIGN</span><h3>UI Architect</h3><p>Plan layout, responsive behavior, and component structure.</p><button class="small-btn" data-prompt="Design a responsive UI for this product. Specify layout, components, states, accessibility, and responsive rules:">Use prompt</button></article>
+  <article class="tool"><span class="pill">PLAN</span><h3>File Planner</h3><p>Organize folders and responsibilities before coding.</p><button class="small-btn" data-prompt="Propose a maintainable project file structure. Explain each file and module responsibility:">Use prompt</button></article>
+  <article class="tool"><span class="pill">OPTIMIZE</span><h3>Performance Analyzer</h3><p>Review bottlenecks and prioritize measurable improvements.</p><button class="small-btn" data-prompt="Review this implementation for performance bottlenecks. Rank fixes by impact and effort, and suggest how to measure results:">Use prompt</button></article>
+  <article class="tool"><span class="pill">DOCUMENT</span><h3>Documentation Writer</h3><p>Create concise setup, usage, and maintenance documentation.</p><button class="small-btn" data-prompt="Write developer documentation for this project: overview, prerequisites, setup, usage, configuration, testing, and troubleshooting:">Use prompt</button></article>
+ </div>
+ <div class="card" style="margin-top:16px"><h3>Prompt workspace</h3><textarea id="toolPrompt" placeholder="Select a tool above or write your own prompt..."></textarea><div class="row"><button class="primary" id="copyPrompt">Copy prompt</button></div></div>
+</section>
+
+<section id="security" class="view">
+ <div class="eyebrow">SAFE DEVELOPMENT</div><h2>Security Center</h2><div class="grid">
+ <div class="card span-6"><h3>Security review checklist</h3><label><input type="checkbox"> Validate and sanitize untrusted input</label><label><input type="checkbox"> Store secrets outside source code</label><label><input type="checkbox"> Use HTTPS for network traffic</label><label><input type="checkbox"> Apply least-privilege access</label><label><input type="checkbox"> Keep dependencies updated</label><label><input type="checkbox"> Review authentication and session handling</label></div>
+ <div class="card span-6"><h3>Responsible use</h3><p class="notice">Use security tools only on systems you own or are explicitly authorized to assess.</p><p class="muted">This section is an educational checklist, not a scanner or penetration-testing tool. No network requests are made by this page.</p></div></div>
+</section>
+
+<section id="terms" class="view">
+ <div class="eyebrow">REFERENCE</div><h2>Terms</h2><div class="card"><h3>Common developer terms</h3><p><b>API</b> — an interface that lets software systems communicate.</p><p><b>Debugging</b> — finding, understanding, and fixing defects in software.</p><p><b>Framework</b> — reusable structure and tools for building applications.</p><p><b>Repository</b> — a project location where source code and its history are stored.</p><p><b>Responsive design</b> — layouts that adapt to different screen sizes.</p><p><b>Version control</b> — tracking changes to files over time.</p><p><b>Deployment</b> — making an application available in a target environment.</p></div>
+</section>
+
+<section id="settings" class="view">
+ <div class="eyebrow">PREFERENCES</div><h2>Settings</h2><div class="card"><h3>Interface settings</h3><label for="displayName">Workspace label</label><input type="text" id="displayName" value="CART3R.JAILBREAK"><label for="accent">Accent intensity</label><select id="accent"><option value="normal">Standard red</option><option value="bright">Bright red</option></select><div class="row"><button class="primary" id="saveSettings">Save settings</button><button class="ghost" id="resetSettings">Reset settings</button></div><p id="settingsMessage" class="muted" aria-live="polite"></p></div></section>
+
+<section id="about" class="view">
+ <div class="eyebrow">PROJECT INFORMATION</div><h2>About</h2><div class="card"><h3>CART3R.JAILBREAK Command Center</h3><p class="muted">A responsive, browser-based developer dashboard with command references, code templates, workflow prompts, and a security checklist.</p><p><b>Version:</b> 1.0.0</p><p><b>Runtime:</b> Static HTML, CSS, and JavaScript</p><p><b>Privacy:</b> No account, backend, analytics, or external libraries are required by this starter project.</p><p class="notice">This interface is a productivity aid. It does not grant elevated system access and does not execute commands on your device.</p></div>
+</section>
+<footer> C A R T 3 R . J A I L B R E A K <span style="float:right">LOCAL-FIRST · STATIC WEB APP</span></footer>
+</main>
+</div>
+<script>
+const commands=[
+["/help","Show available commands and usage guidance."],["/menu","Open the main navigation menu."],["/code","Start a code drafting task."],["/debug","Analyze an error and its reproduction steps."],["/explain","Explain code or a technical concept."],["/optimize","Review code for performance improvements."],["/review","Review code quality, safety, and maintainability."],["/build","Plan or build a project feature."],["/status","Summarize current project status."],["/reset","Clear the current editor or reset preferences."]
+];
+const templates={
+python:"# Python starter\n\ndef main():\n    print('Hello, developer')\n\nif __name__ == '__main__':\n    main()\n",
+javascript:"// JavaScript starter\nfunction main() {\n  console.log('Hello, developer');\n}\n\nmain();\n",
+html:"<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Starter page</title>\n  <style>body{font-family:system-ui,sans-serif;padding:2rem}</style>\n</head>\n<body>\n  <h1>Hello, developer</h1>\n</body>\n</html>\n",
+csharp:"using System;\n\nclass Program\n{\n    static void Main()\n    {\n        Console.WriteLine(\"Hello, developer\");\n    }\n}\n",
+unity:"using UnityEngine;\n\npublic class Starter : MonoBehaviour\n{\n    void Start()\n    {\n        Debug.Log(\"Hello, developer\");\n    }\n}\n",
+android:"// Android Kotlin Activity starter\nclass MainActivity : AppCompatActivity() {\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        setContentView(R.layout.activity_main)\n    }\n}\n",
+api:"// Example fetch request\nasync function loadData() {\n  const response = await fetch('/api/example');\n  if (!response.ok) throw new Error('Request failed');\n  return response.json();\n}\n",
+architecture:"PROJECT: [name]\nGOAL: [what it should do]\n\nCOMPONENTS\n- UI:\n- Data:\n- Services:\n- Tests:\n\nRISKS / ASSUMPTIONS\n- \n"
+};
+const $=s=>document.querySelector(s);
+function renderCommands(target,filter=""){const host=$(target);host.innerHTML="";commands.filter(([c,d])=>(c+" "+d).toLowerCase().includes(filter.toLowerCase())).forEach(([c,d])=>{const el=document.createElement("div");el.className="command";el.innerHTML=`<div><code></code><p></p></div><button class="small-btn">Copy</button>`;el.querySelector("code").textContent=c;el.querySelector("p").textContent=d;el.querySelector("button").addEventListener("click",()=>copy(c));host.appendChild(el)});if(!host.children.length)host.innerHTML='<p class="muted">No matching commands.</p>'}
+async function copy(value){try{await navigator.clipboard.writeText(value);announce("Copied: "+value)}catch(e){announce("Clipboard unavailable. Select and copy manually.")}}
+function announce(msg){let n=$("#codeMessage");if(n)n.textContent=msg;else $("#settingsMessage").textContent=msg}
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));$("#pageTitle").textContent=({codelab:"Code Lab",commands:"Command Directory",tools:"Developer Tools",security:"Security Center",terms:"Terms",settings:"Settings",about:"About",dashboard:"Dashboard"})[id]||"Dashboard";window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.go)));
+renderCommands("#quickCommands");renderCommands("#allCommands");
+$("#commandSearch").addEventListener("input",e=>renderCommands("#allCommands",e.target.value));
+$("#loadTemplate").addEventListener("click",()=>{$("#codeEditor").value=templates[$("#language").value];$("#codeMessage").textContent="Template loaded."});
+$("#copyCode").addEventListener("click",()=>copy($("#codeEditor").value));
+$("#clearCode").addEventListener("click",()=>{$("#codeEditor").value="";$("#codeMessage").textContent="Editor cleared."});
+document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>{$("#toolPrompt").value=b.dataset.prompt;$("#toolPrompt").focus()}));
+$("#copyPrompt").addEventListener("click",()=>copy($("#toolPrompt").value));
+$("#saveSettings").addEventListener("click",()=>{localStorage.setItem("cart3r-label",$("#displayName").value);localStorage.setItem("cart3r-accent",$("#accent").value);$("#settingsMessage").textContent="Settings saved in this browser."});
+$("#resetSettings").addEventListener("click",()=>{localStorage.removeItem("cart3r-label");localStorage.removeItem("cart3r-accent");$("#displayName").value="CART3R.JAILBREAK";$("#accent").value="normal";document.documentElement.style.setProperty("--red","#ef233c");$("#settingsMessage").textContent="Settings reset."});
+$("#displayName").value=localStorage.getItem("cart3r-label")||"CART3R.JAILBREAK";$("#accent").value=localStorage.getItem("cart3r-accent")||"normal";
+$("#accent").addEventListener("change",e=>document.documentElement.style.setProperty("--red",e.target.value==="bright"?"#ff3152":"#ef233c"));
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();showView("commands");$("#commandSearch").focus()}if(e.key==="Escape")showView("dashboard")});
+</script>
+</body>
+</html>
